@@ -162,7 +162,7 @@ vso_format = 0;
 % ###############################
 
 % #### Load VSO file ####
-fid_vso = fopen(['../DATA/VSO/' vso_file_path, vso_file_name], 'r');
+fid_vso = fopen([ vso_file_path, vso_file_name], 'r');
 if fid_vso == -1
     error(['Cannot open VSO file: ', vso_file_path, vso_file_name]);
 end 
