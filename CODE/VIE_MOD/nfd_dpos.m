@@ -7,12 +7,12 @@
 %   Reference:
 %
 %   Input:
-%       'crsStation1'             (3,1)           station coordinates of station 1 (CRS)
-%       'crsStation2'             (3,1)           station coordinates of station 2 (CRS)
-%       't2c'                     (3,1)           transformation matrix 
-%       'crfScPos'                (3,1)           satellite position (CRS)
-%       'crfScVel'                (3,1)           satellite velocity (CRS)
-%       'v2'                      (3,1)           velocity of station 2 (CRS)
+%       'crsStation1'             (3,1)         station coordinates of station 1 (CRS) at u1
+%       'crsStation2'             (3,1)         station coordinates of station 2 (CRS) at u1
+%       't2c'                     (3,1)         transformation matrix 
+%       'crfScPos'                (3,1)         satellite position (CRS) at u0
+%       'crfScVel'                (3,1)         satellite velocity (CRS) at u0
+%       'v2'                      (3,1)         velocity of station 2 (CRS)
 %  
 %
 %   Output:
@@ -34,6 +34,7 @@
 function [psat_gcrf, psat_rsw, psat_ntw, psat_trf, ps1, ps2] = nfd_dpos(crsStation1, crsStation2, t2c, crfScPos, crfScVel, v2)
     global c
 
+    % satellite position at emission time u0, station positions at u1
     L1  = crfScPos' - crsStation1';
     L2  = crfScPos' - crsStation2';
 
