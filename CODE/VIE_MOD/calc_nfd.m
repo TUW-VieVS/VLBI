@@ -47,7 +47,7 @@ function [tau, scan, crfSatPos, crfSatVel, k1a, k2a] = calc_nfd(sources, iSc, sc
            
     curScan = scan(iSc);
     sat = sources.s(curScan.iso);
-    [tRefInterp, u1, refIdx] = get_reference_epoch_satellite(curScan, sat);
+    [tRefInterp, u1, refIdx] = sat_interp_window(curScan, sat);
 
     posCrf = [sat.x_crf(refIdx), sat.y_crf(refIdx), sat.z_crf(refIdx)];
     velCrf = [sat.vx_crf(refIdx), sat.vy_crf(refIdx), sat.vz_crf(refIdx)];

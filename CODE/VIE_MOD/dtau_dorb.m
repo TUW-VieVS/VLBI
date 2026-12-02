@@ -37,7 +37,8 @@
 %                             i=1,...,nsat - satellite nr
 %                             j=1,...,nvar - parameters
 %       dsat_gcrf           - partial derivative of time delay wrt satellite position in grcf
-%       parameter           - parameter struct
+%       r                   - satellite position at emission time
+%       v                   - satellite velocity at emission time
 %  
 %
 %   Output:
@@ -53,13 +54,13 @@
 %   7 May 2025 by H. Wolf 
 %
 %   Revision:
+%   30 Nov 2026 by H. Wolf: update to use satellite position and velocity
+%                           at emission time
 %
 % ************************************************************************
-function [dorb_dt, dorb_dr, dorb_ana, dorb_frp, dsrp] = dtau_dorb(GM, scan, sat, dorb, tau, tauC_orb, rad2mas, dsat_gcrf)
+function [dorb_dt, dorb_dr, dorb_ana, dorb_frp, dsrp] = dtau_dorb(GM, scan, sat, dorb, tau, tauC_orb, rad2mas, dsat_gcrf, r, v)
     global c       
     tosc = sat.tosc;
-    r = scan.crfSat;
-    v = scan.v_crfSat;
 
     %numerical dt
     dorb_dt(1,1) = (tauC_orb(1) - tau) / (dorb(1)) *c ;                % [s/m]*[m/s] -> [] estimates in cm

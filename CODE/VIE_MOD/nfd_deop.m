@@ -6,17 +6,17 @@
 %   Reference: 
 %
 %   Input:										
-%       'crfScPos'        (1,3)           position of satellite in CRS
-%       'trsStation1'     (3,1)           position of station 1 in TRS
-%       'trsStation2'     (3,1)           position of station 2 in TRS 
-%       'crsStation1'     (1,3)           position of station 1 in CRS
-%       'crsStation2'     (1,3)           position of station 2 in CRS
-%       'dQdxp'           (3,3)           partial derivative of t2c w.r.t. pole x
-%       'dQdyp'           (3,3)           partial derivative of t2c w.r.t. pole y
-%       'dQdut'           (3,3)           partial derivative of t2c w.r.t. dut1 
-%       'dQddX'           (3,3)           partial derivative of t2c w.r.t. celestial X 
-%       'dQddY'           (3,3)           partial derivative of t2c w.r.t. celestial X
-%       'v2'              (1,3)           velocity of station 2 
+%       'crfScPos'        (1,3)        position of satellite in CRS at u0
+%       'trsStation1'     (3,1)        position of station 1 in TRS at u1
+%       'trsStation2'     (3,1)        position of station 2 in TRS at u1
+%       'crsStation1'     (1,3)        position of station 1 in CRS at u1
+%       'crsStation2'     (1,3)        position of station 2 in CRS at u1
+%       'dQdxp'           (3,3)        partial derivative of t2c w.r.t. pole x
+%       'dQdyp'           (3,3)        partial derivative of t2c w.r.t. pole y
+%       'dQdut'           (3,3)        partial derivative of t2c w.r.t. dut1 
+%       'dQddX'           (3,3)        partial derivative of t2c w.r.t. celestial X 
+%       'dQddY'           (3,3)        partial derivative of t2c w.r.t. celestial X
+%       'v2'              (1,3)        velocity of station 2 
 %
 %   Output:
 %       'pdeop'          (5,1)            partial derivatives of near-field time delay w.r.t. EOPs  %[sec/rad]          
@@ -34,6 +34,7 @@ function [pdeop] = nfd_deop(crfScPos, trsStation1, trsStation2, crsStation1, crs
     global c omega  
 
     % vector station-spacecraft
+    % satellite position at emission time (u0); station positions at arrival time of signal (u1)
     L1  = crfScPos' - crsStation1'; 
     L2  = crfScPos' - crsStation2';
     nL1 = norm(L1);

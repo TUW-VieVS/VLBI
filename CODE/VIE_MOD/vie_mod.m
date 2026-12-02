@@ -776,9 +776,9 @@ for iSc = 1:number_of_all_scans
                         % tau_mod_orb = repmat(tau,6,1); 
                  
                         % partial derivatives wrt to eop, satellite position, orbital elements, srp parameter
-                        [deop] = nfd_deop(scan(iSc).crfSat, trsStation1, trsStation2, crsStation1, crsStation2, dQdxp, dQdyp, dQdut, dQddX, dQddY, v2);
+                        [deop] = nfd_deop(crfScPos, trsStation1, trsStation2, crsStation1, crsStation2, dQdxp, dQdyp, dQdut, dQddX, dQddY, v2);
                         [dsat_gcrf, dsat_rsw, dsat_ntw, dsat_trf, ps1, ps2] = nfd_dpos(crsStation1, crsStation2, t2c, crfScPos, crfScVel, v2);
-                        [dorb_dt, dorb_dr, dorb_ana, dorb_frp, dsrp] = dtau_dorb(GM, scan(iSc), sources.s(scan(iSc).iso), dorb, tau, tau_mod_orb, rad2mas, dsat_gcrf);      
+                        [dorb_dt, dorb_dr, dorb_ana, dorb_frp, dsrp] = dtau_dorb(GM, scan(iSc), sources.s(scan(iSc).iso), dorb, tau, tau_mod_orb, rad2mas, dsat_gcrf, crfScPos, crfScVel);      
 
                         rqu = crfScPos' / norm(crfScPos); % unit source vector for satellite in gcrs!
                 end
